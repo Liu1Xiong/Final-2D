@@ -59,6 +59,8 @@ public class Player : MonoBehaviour
             _spriteRenderer.flipX = false;
             _facingLeft = false;
         }
+        _animator.SetBool("walking", moveInput != 0f &&  _isGrounded);
+        _animator.SetBool("jumping", !_isGrounded);
     }
 
     // ------------------------------------------------------------------------
@@ -86,6 +88,7 @@ public class Player : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Ground"))
         {
+            Debug.Log("is grounded");
             _isGrounded = true;
         }
     }
@@ -93,6 +96,7 @@ public class Player : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Ground"))
         {
+            Debug.Log("grounded 2");
             _isGrounded = false;
         }
     }
